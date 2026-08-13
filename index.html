@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>粉猪 · 个人名片</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #fff5f8;
+    color: #4a2c3d;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    transition: background 0.4s ease, color 0.4s ease;
+  }
+
+  .card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 48px 40px;
+    max-width: 420px;
+    width: 100%;
+    box-shadow: 0 8px 32px rgba(255, 182, 193, 0.25);
+    transition: background 0.4s ease, box-shadow 0.4s ease;
+  }
+
+  .avatar {
+    width: 96px;
+    height: 96px;
+    background: linear-gradient(135deg, #ffb6c1, #ff8fab);
+    border-radius: 50%;
+    margin: 0 auto 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    box-shadow: 0 4px 16px rgba(255, 143, 171, 0.35);
+  }
+
+  .nickname {
+    font-size: 28px;
+    font-weight: 700;
+    text-align: center;
+    color: #e91e63;
+    margin-bottom: 8px;
+  }
+
+  .tagline {
+    font-size: 15px;
+    text-align: center;
+    color: #8b5a7a;
+    margin-bottom: 32px;
+    line-height: 1.6;
+  }
+
+  .section-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #c2185b;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+  }
+
+  .interests {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+
+  .interest-tag {
+    background: #ffe4ec;
+    color: #c2185b;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: transform 0.2s ease, background 0.3s ease;
+  }
+
+  .interest-tag:hover {
+    transform: translateY(-2px);
+  }
+
+  .toggle-btn {
+    display: block;
+    width: 100%;
+    background: #ffe4ec;
+    color: #c2185b;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease, color 0.3s ease, transform 0.2s ease;
+  }
+
+  .toggle-btn:hover {
+    transform: translateY(-1px);
+  }
+
+  /* 夜间模式 */
+  body.night {
+    background: #1a1a2e;
+    color: #e0e0e0;
+  }
+
+  body.night .card {
+    background: #252540;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  }
+
+  body.night .nickname {
+    color: #ff8fab;
+  }
+
+  body.night .tagline {
+    color: #b8b8d0;
+  }
+
+  body.night .section-title {
+    color: #ff8fab;
+  }
+
+  body.night .interest-tag {
+    background: #3a3a5c;
+    color: #ff8fab;
+  }
+
+  body.night .toggle-btn {
+    background: #3a3a5c;
+    color: #ff8fab;
+  }
+
+  @media (max-width: 480px) {
+    .card {
+      padding: 36px 24px;
+    }
+
+    .nickname {
+      font-size: 24px;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="avatar">🐷</div>
+    <h1 class="nickname">粉猪</h1>
+    <p class="tagline">一只喜欢晒太阳的猪</p>
+
+    <div class="section-title">兴趣爱好</div>
+    <div class="interests">
+      <span class="interest-tag">🍚 吃饭</span>
+      <span class="interest-tag">😴 睡觉</span>
+      <span class="interest-tag">🎮 打电动</span>
+    </div>
+
+    <button class="toggle-btn" id="toggleBtn">🌙 夜间模式</button>
+  </div>
+
+<script>
+  const btn = document.getElementById('toggleBtn');
+  const body = document.body;
+
+  btn.addEventListener('click', () => {
+    body.classList.toggle('night');
+    if (body.classList.contains('night')) {
+      btn.textContent = '☀️ 日间模式';
+    } else {
+      btn.textContent = '🌙 夜间模式';
+    }
+  });
+</script>
+</body>
+</html>
